@@ -1,6 +1,6 @@
 # Populous (Amiga) C Source Recovery Plan
 
-This document specifies the methodology, tooling, verification gates, and milestones for recovering the original C source code of *Populous* (Commodore Amiga, Bullfrog Productions, 1989 / Hit Squad 1993 budget re-release). The architecture is modeled directly on `darkreign-decomp`: pinned retail reference binaries, a single `./pop` CLI workbench, JSON claim/binding/profile ledgers, object-level byte and relocation comparison, a two-tier (`exact` and `behavioral`) admission policy, and optional multi-lane agent recovery.
+This document specifies the methodology, tooling, verification gates, and milestones for recovering the original C source code of *Populous* (Commodore Amiga, Bullfrog Productions, 1989 / Hit Squad 1993 budget re-release). The architecture uses pinned retail reference binaries, a single `./pop` CLI workbench, JSON claim/binding/profile ledgers, object-level byte and relocation comparison, a two-tier (`exact` and `behavioral`) admission policy, and optional multi-lane agent recovery.
 
 ---
 
@@ -50,7 +50,7 @@ Both executables were compiled with **Manx Aztec C68k (Amiga, v3.6a)**, establis
 
 ## 3. Toolchain Strategy (macOS Host)
 
-Just as `darkreign-decomp` runs historical `CL.EXE` under `wibo`, we run historical **Manx Aztec C68k v3.6a** headlessly on macOS via **`vamos`** (from `amitools`, a fast user-mode 68k AmigaOS CLI emulator — no full UAE boot required):
+We run historical **Manx Aztec C68k v3.6a** headlessly on macOS via **`vamos`** (from `amitools`, a fast user-mode 68k AmigaOS CLI emulator — no full UAE boot required):
 
 | Role | Tool | Location / Invocation |
 | --- | --- | --- |
