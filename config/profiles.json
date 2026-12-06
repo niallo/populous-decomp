@@ -1,0 +1,42 @@
+{
+  "aztec36a-small": [
+    ".venv/bin/python",
+    "tools/vamos-run",
+    "-q",
+    "-V",
+    "repo:.",
+    "-V",
+    "aztec:build/toolchain/aztec36a",
+    "-p",
+    "aztec:bin",
+    "--cwd",
+    "repo:{tmpdir}",
+    "--",
+    "aztec:bin/cc",
+    "-Irepo:include",
+    "-o",
+    "repo:{object}",
+    "repo:{source}"
+  ],
+  "vasm-hand-asm": [
+    "build/toolchain/bin/vasmm68k_mot",
+    "-Fhunk",
+    "-kick1hunks",
+    "-ldots",
+    "-no-opt",
+    "-o",
+    "{object}",
+    "{source}"
+  ],
+  "clang-host-check": [
+    "clang",
+    "-std=c89",
+    "-Wall",
+    "-Wextra",
+    "-Iinclude",
+    "-c",
+    "{source}",
+    "-o",
+    "{object}"
+  ]
+}

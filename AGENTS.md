@@ -1,0 +1,10 @@
+# Populous (Amiga) Reconstruction Rules
+
+Target the Hit Squad 1993 budget release (Populous v2.7, SPS #2898): `populous.prg` (main game engine) and `populous` (launcher). Start with `docs/recovery-plan.md` and `./pop info`. If retail binaries are missing, run `./pop setup`. Keep all extracted disk images, binaries, game assets, objects, and third-party toolchains under ignored `build/`.
+
+* Always include the target binary (`populous.prg` or `populous`) and coordinate space: Hunk 0 byte offset in `config/claims.json`, Hunk 1 offset and `A4` displacement in `config/bindings.json`, and rebased address (`+$3E1E8` for `populous_prg.asm`) only when referencing `src/*.asm` listings.
+* Distinguish C functions compiled by Manx Aztec C68k v3.6a, hand-written 68k assembly (`asm/`), and Manx `c.lib` / AmigaOS stubs (`_strcpy`/`_begin` onward). Do not hand-decompile `c.lib` stubs; link them from `c.lib`.
+* Use ordinary, idiomatic C89/K&R C and shared structs in `include/`. Keep inline assembly hacks, literal byte arrays, and raw offset punning out of reconstructed C source.
+* Preserve original Bullfrog symbol names from `populous.prg`'s `HUNK_SYMBOL` table. For stripped symbols (in `populous` or local/struct fields), use human-readable semantic names backed by evidence — never admit hex placeholders (`sub_xxxx`, `f_xxxx`, `var_xxxx`). Audit with `./pop status --audit-names` and rename consistently with `./pop rename`.
+* Two-tier admission: `exact` requires 100% byte-for-byte and relocation-identity match (`PC`-relative, `A4`-relative, and `RELOC32`) under the pinned Aztec C68k v3.6a profile. `behavioral` may be admitted only after a complete semantic review documenting all differing instructions, ABI/dependency identities, and compiler profile; keep `behavioral` totals separate from `exact` totals. `./pop build --require-exact` remains an exact-only gate.
+* Run `./pop build --source src/<unit>.c --diff` after every source edit. Verify relocation targets, `A4` data ownership, and linked placement before closing a translation unit.

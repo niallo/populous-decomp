@@ -1,0 +1,1252 @@
+[
+  {
+    "target": "populous.prg",
+    "offset": "0x6",
+    "size": 256,
+    "symbol": "_main",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _main at Hunk 0 0x6 (rebased 0x3e1ee), 256 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x106",
+    "size": 22,
+    "symbol": "_rs",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _rs at Hunk 0 0x106 (rebased 0x3e2ee), 22 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x11c",
+    "size": 170,
+    "symbol": "_closeall",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _closeall at Hunk 0 0x11c (rebased 0x3e304), 170 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x1c6",
+    "size": 16,
+    "symbol": "_create_mouse",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _create_mouse at Hunk 0 0x1c6 (rebased 0x3e3ae), 16 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x1d6",
+    "size": 90,
+    "symbol": "_setup_interrupt",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _setup_interrupt at Hunk 0 0x1d6 (rebased 0x3e3be), 90 bytes including 'petersint' string literal."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x230",
+    "size": 60,
+    "symbol": "_set_mouse",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _set_mouse at Hunk 0 0x230 (rebased 0x3e418), 60 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x26c",
+    "size": 32,
+    "symbol": "_free_inter",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _free_inter at Hunk 0 0x26c (rebased 0x3e454), 32 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x28c",
+    "size": 128,
+    "symbol": "_setup_serial_interrupt",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _setup_serial_interrupt at Hunk 0 0x28c (rebased 0x3e474), 128 bytes including string literals."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x30c",
+    "size": 16,
+    "symbol": "_free_serial_interrupt",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _free_serial_interrupt at Hunk 0 0x30c (rebased 0x3e4f4), 16 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x31c",
+    "size": 34,
+    "symbol": "_closelibrary",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _closelibrary at Hunk 0 0x31c (rebased 0x3e504), 34 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x33e",
+    "size": 8,
+    "symbol": "_set_pri",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _set_pri at Hunk 0 0x33e (rebased 0x3e526), 8 bytes (LINK.W A5,#0 / UNLK A5 / RTS)."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x346",
+    "size": 8,
+    "symbol": "_debug",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _debug at Hunk 0 0x346 (rebased 0x3e52e), 8 bytes (LINK.W A5,#0 / UNLK A5 / RTS)."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x34e",
+    "size": 152,
+    "symbol": "_openlibrary",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _openlibrary at Hunk 0 0x34e (rebased 0x3e536), 152 bytes including library name strings."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x3e6",
+    "size": 354,
+    "symbol": "_setup_display",
+    "source": "src/amiga_sys.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _setup_display at Hunk 0 0x3e6 (rebased 0x3e5ce), 354 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xab6",
+    "size": 504,
+    "symbol": "_clear_map",
+    "source": "src/map.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _clear_map at Hunk 0 0xab6 (rebased 0x3ec9e), 504 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xcae",
+    "size": 44,
+    "symbol": "_make_alt",
+    "source": "src/map.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _make_alt at Hunk 0 0xcae (rebased 0x3ee96), 44 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xcda",
+    "size": 144,
+    "symbol": "_make_thing",
+    "source": "src/map.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _make_thing at Hunk 0 0xcda (rebased 0x3eec2), 144 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xd6a",
+    "size": 352,
+    "symbol": "_raise_point",
+    "source": "src/map.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _raise_point at Hunk 0 0xd6a (rebased 0x3ef52), 352 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xeca",
+    "size": 302,
+    "symbol": "_make_map",
+    "source": "src/map.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _make_map at Hunk 0 0xeca (rebased 0x3f0b2), 302 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xff8",
+    "size": 124,
+    "symbol": "_draw_map",
+    "source": "src/map.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _draw_map at Hunk 0 0xff8 (rebased 0x3f1e0), 124 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x1074",
+    "size": 154,
+    "symbol": "_mod_map",
+    "source": "src/map.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _mod_map at Hunk 0 0x1074 (rebased 0x3f25c), 154 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x1b1a",
+    "size": 220,
+    "symbol": "_set_tend_icons",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _set_tend_icons at Hunk 0 0x1b1a (rebased 0x3fd02), 220 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x1bf6",
+    "size": 134,
+    "symbol": "_set_mode_icons",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _set_mode_icons at Hunk 0 0x1bf6 (rebased 0x3fdde), 134 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x1c7c",
+    "size": 350,
+    "symbol": "_lower_point",
+    "source": "src/map.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _lower_point at Hunk 0 0x1c7c (rebased 0x3fe64), 350 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x1dda",
+    "size": 120,
+    "symbol": "_interogate",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _interogate at Hunk 0 0x1dda (rebased 0x3ffc2), 120 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x22c4",
+    "size": 32,
+    "symbol": "_set_temp_view",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _set_temp_view at Hunk 0 0x22c4 (rebased 0x404ac), 32 bytes, 5 A4-relative relocs."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x22e4",
+    "size": 206,
+    "symbol": "_move_mana",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _move_mana at Hunk 0 0x22e4 (rebased 0x404cc), 206 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x3e02",
+    "size": 202,
+    "symbol": "_get_heading",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _get_heading at Hunk 0 0x3e02 (rebased 0x41fea), 202 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x3ecc",
+    "size": 320,
+    "symbol": "_join_forces",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _join_forces at Hunk 0 0x3ecc (rebased 0x420b4), 320 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x400c",
+    "size": 222,
+    "symbol": "_zero_population",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _zero_population at Hunk 0 0x400c (rebased 0x421f4), 222 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x40ea",
+    "size": 362,
+    "symbol": "_set_frame",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _set_frame at Hunk 0 0x40ea (rebased 0x422d2), 362 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x4ad2",
+    "size": 306,
+    "symbol": "_set_battle",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _set_battle at Hunk 0 0x4ad2 (rebased 0x42cba), 306 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x4c04",
+    "size": 328,
+    "symbol": "_join_battle",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _join_battle at Hunk 0 0x4c04 (rebased 0x42dec), 328 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x4f7c",
+    "size": 368,
+    "symbol": "_place_people",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _place_people at Hunk 0 0x4f7c (rebased 0x43164), 368 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x4d4c",
+    "size": 150,
+    "symbol": "_do_magnet",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_magnet at Hunk 0 0x4d4c (rebased 0x42f34), 150 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x4de2",
+    "size": 270,
+    "symbol": "_rotate_all_map",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _rotate_all_map at Hunk 0 0x4de2 (rebased 0x42fca), 270 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x4ef0",
+    "size": 140,
+    "symbol": "_clear_all_map",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _clear_all_map at Hunk 0 0x4ef0 (rebased 0x430d8), 140 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x50ec",
+    "size": 278,
+    "symbol": "_do_lower_point",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_lower_point at Hunk 0 0x50ec (rebased 0x432d4), 278 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x5202",
+    "size": 284,
+    "symbol": "_do_raise_point",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_raise_point at Hunk 0 0x5202 (rebased 0x433ea), 284 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x56ce",
+    "size": 260,
+    "symbol": "_do_flood",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_flood at Hunk 0 0x56ce (rebased 0x438b6), 260 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x5ee4",
+    "size": 54,
+    "symbol": "_set_magnet_to",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _set_magnet_to at Hunk 0 0x5ee4 (rebased 0x440cc), 54 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x5f1a",
+    "size": 296,
+    "symbol": "_do_swamp",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_swamp at Hunk 0 0x5f1a (rebased 0x44102), 296 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x6042",
+    "size": 260,
+    "symbol": "_do_knight",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_knight at Hunk 0 0x6042 (rebased 0x4422a), 260 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x6146",
+    "size": 150,
+    "symbol": "_do_war",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_war at Hunk 0 0x6146 (rebased 0x4432e), 150 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x61dc",
+    "size": 296,
+    "symbol": "_make_woods_rocks",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _make_woods_rocks at Hunk 0 0x61dc (rebased 0x443c4), 296 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x6990",
+    "size": 482,
+    "symbol": "_one_block_flat",
+    "source": "src/map.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _one_block_flat at Hunk 0 0x6990 (rebased 0x44b78), 482 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x7690",
+    "size": 88,
+    "symbol": "_toggle_button",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _toggle_button at Hunk 0 0x7690 (rebased 0x45878), 88 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x7fe6",
+    "size": 196,
+    "symbol": "_sort",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _sort at Hunk 0 0x7fe6 (rebased 0x461ce), 196 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x80aa",
+    "size": 132,
+    "symbol": "_do_message",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_message at Hunk 0 0x80aa (rebased 0x46292), 132 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x812e",
+    "size": 138,
+    "symbol": "_get_a_message",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _get_a_message at Hunk 0 0x812e (rebased 0x46316), 138 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x8d68",
+    "size": 158,
+    "symbol": "_check_cancel",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _check_cancel at Hunk 0 0x8d68 (rebased 0x46f50), 158 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x8e06",
+    "size": 62,
+    "symbol": "_put_in_string",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _put_in_string at Hunk 0 0x8e06 (rebased 0x46fee), 62 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xa3e8",
+    "size": 28,
+    "symbol": "_return_to_game",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _return_to_game at Hunk 0 0xa3e8 (rebased 0x485d0), 28 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xa404",
+    "size": 172,
+    "symbol": "_start_game",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _start_game at Hunk 0 0xa404 (rebased 0x485ec), 172 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xade6",
+    "size": 262,
+    "symbol": "_code",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _code at Hunk 0 0xade6 (rebased 0x48fce), 262 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xb0e6",
+    "size": 284,
+    "symbol": "_paint_the_map",
+    "source": "src/map.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _paint_the_map at Hunk 0 0xb0e6 (rebased 0x492ce), 284 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xb642",
+    "size": 234,
+    "symbol": "_pack_picture_bits",
+    "source": "src/io.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _pack_picture_bits at Hunk 0 0xb642 (rebased 0x4982a), 234 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xbe80",
+    "size": 144,
+    "symbol": "_open_screen",
+    "source": "src/gfx_audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _open_screen at Hunk 0 0xbe80 (rebased 0x4a068), 144 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xbf10",
+    "size": 126,
+    "symbol": "_read_back_scr",
+    "source": "src/gfx_audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _read_back_scr at Hunk 0 0xbf10 (rebased 0x4a0f8), 126 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xbf8e",
+    "size": 200,
+    "symbol": "_read_sprites",
+    "source": "src/gfx_audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _read_sprites at Hunk 0 0xbf8e (rebased 0x4a176), 200 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc264",
+    "size": 96,
+    "symbol": "_read_lord",
+    "source": "src/gfx_audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _read_lord at Hunk 0 0xc264 (rebased 0x4a44c), 96 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc2c4",
+    "size": 72,
+    "symbol": "_read_mouth",
+    "source": "src/gfx_audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _read_mouth at Hunk 0 0xc2c4 (rebased 0x4a4ac), 72 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc30c",
+    "size": 138,
+    "symbol": "_Setscreen",
+    "source": "src/gfx_audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _Setscreen at Hunk 0 0xc30c (rebased 0x4a4f4), 138 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc396",
+    "size": 46,
+    "symbol": "_swap_screens",
+    "source": "src/gfx_audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _swap_screens at Hunk 0 0xc396 (rebased 0x4a57e), 46 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc3c4",
+    "size": 66,
+    "symbol": "_a_putpixel",
+    "source": "src/gfx_audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _a_putpixel at Hunk 0 0xc3c4 (rebased 0x4a5ac), 66 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc406",
+    "size": 188,
+    "symbol": "_sprite_to_amiga",
+    "source": "src/gfx_audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _sprite_to_amiga at Hunk 0 0xc406 (rebased 0x4a5ee), 188 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc608",
+    "size": 18,
+    "symbol": "_set_baud_rate",
+    "source": "src/gfx_audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _set_baud_rate at Hunk 0 0xc608 (rebased 0x4a7f0), 18 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc61a",
+    "size": 50,
+    "symbol": "_free_amiga_sprites",
+    "source": "src/gfx_audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _free_amiga_sprites at Hunk 0 0xc61a (rebased 0x4a802), 50 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc64c",
+    "size": 60,
+    "symbol": "_check_serial",
+    "source": "src/serial.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _check_serial at Hunk 0 0xc64c (rebased 0x4a834), 60 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xcc3a",
+    "size": 54,
+    "symbol": "_checksum",
+    "source": "src/io.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _checksum at Hunk 0 0xcc3a (rebased 0x4ae22), 54 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xd670",
+    "size": 72,
+    "symbol": "_clear_send",
+    "source": "src/serial.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _clear_send at Hunk 0 0xd670 (rebased 0x4b858), 72 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xd6b8",
+    "size": 106,
+    "symbol": "_write_full",
+    "source": "src/serial.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _write_full at Hunk 0 0xd6b8 (rebased 0x4b8a0), 106 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xd722",
+    "size": 214,
+    "symbol": "_read_full",
+    "source": "src/serial.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _read_full at Hunk 0 0xd722 (rebased 0x4b90a), 214 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xf410",
+    "size": 214,
+    "symbol": "_PlaySound",
+    "source": "src/audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _PlaySound at Hunk 0 0xf410 (rebased 0x4d5f8), 214 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xf4e6",
+    "size": 132,
+    "symbol": "_setsound",
+    "source": "src/audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _setsound at Hunk 0 0xf4e6 (rebased 0x4d6ce), 132 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xf56a",
+    "size": 258,
+    "symbol": "_PlayMeas",
+    "source": "src/audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _PlayMeas at Hunk 0 0xf56a (rebased 0x4d752), 258 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xf66c",
+    "size": 126,
+    "symbol": "_free_all_sounds",
+    "source": "src/audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _free_all_sounds at Hunk 0 0xf66c (rebased 0x4d854), 126 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xf6ea",
+    "size": 244,
+    "symbol": "_open_channels",
+    "source": "src/audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _open_channels at Hunk 0 0xf6ea (rebased 0x4d8d2), 244 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xf7de",
+    "size": 180,
+    "symbol": "_close_channels",
+    "source": "src/audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _close_channels at Hunk 0 0xf7de (rebased 0x4d9c6), 180 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xf892",
+    "size": 540,
+    "symbol": "_load_sound",
+    "source": "src/audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _load_sound at Hunk 0 0xf892 (rebased 0x4da7a), 540 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xfaae",
+    "size": 52,
+    "symbol": "_kill_effect",
+    "source": "src/audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _kill_effect at Hunk 0 0xfaae (rebased 0x4dc96), 52 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xfae2",
+    "size": 30,
+    "symbol": "_check_effect",
+    "source": "src/audio.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _check_effect at Hunk 0 0xfae2 (rebased 0x4dcca), 30 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x6b72",
+    "size": 720,
+    "symbol": "_devil_effect",
+    "source": "src/ai.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _devil_effect at Hunk 0 0x6b72 (rebased 0x44d5a), 720 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x6e42",
+    "size": 226,
+    "symbol": "_do_computer_effect",
+    "source": "src/ai.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_computer_effect at Hunk 0 0x6e42 (rebased 0x4502a), 226 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x6f24",
+    "size": 888,
+    "symbol": "_set_devil_magnet",
+    "source": "src/ai.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _set_devil_magnet at Hunk 0 0x6f24 (rebased 0x4510c), 888 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x57d2",
+    "size": 550,
+    "symbol": "_place_first_people",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _place_first_people at Hunk 0 0x57d2 (rebased 0x439ba), 550 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x660a",
+    "size": 472,
+    "symbol": "_do_place_funny",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_place_funny at Hunk 0 0x660a (rebased 0x447f2), 472 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x67e2",
+    "size": 430,
+    "symbol": "_make_level",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _make_level at Hunk 0 0x67e2 (rebased 0x449ca), 430 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x59f8",
+    "size": 568,
+    "symbol": "_do_quake",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_quake at Hunk 0 0x59f8 (rebased 0x43be0), 568 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x5c30",
+    "size": 692,
+    "symbol": "_do_volcano",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_volcano at Hunk 0 0x5c30 (rebased 0x43e18), 692 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x6304",
+    "size": 774,
+    "symbol": "_do_funny",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_funny at Hunk 0 0x6304 (rebased 0x444ec), 774 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x531e",
+    "size": 944,
+    "symbol": "_sculpt",
+    "source": "src/effects.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _sculpt at Hunk 0 0x531e (rebased 0x43506), 944 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xb5b8",
+    "size": 138,
+    "symbol": "_save_picture_body",
+    "source": "src/io.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _save_picture_body at Hunk 0 0xb5b8 (rebased 0x497a0), 138 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc056",
+    "size": 526,
+    "symbol": "_load_ground",
+    "source": "src/io.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _load_ground at Hunk 0 0xc056 (rebased 0x4a23e), 526 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc4c2",
+    "size": 326,
+    "symbol": "_get_a_dir",
+    "source": "src/io.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _get_a_dir at Hunk 0 0xc4c2 (rebased 0x4a6aa), 326 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc688",
+    "size": 502,
+    "symbol": "_display_debug",
+    "source": "src/io.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _display_debug at Hunk 0 0xc688 (rebased 0x4a870), 502 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xb222",
+    "size": 918,
+    "symbol": "_write_iff",
+    "source": "src/io.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _write_iff at Hunk 0 0xb222 (rebased 0x4940a), 918 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xc87e",
+    "size": 956,
+    "symbol": "_save_game",
+    "source": "src/io.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _save_game at Hunk 0 0xc87e (rebased 0x4aa66), 956 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xcc70",
+    "size": 994,
+    "symbol": "_load_game",
+    "source": "src/io.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _load_game at Hunk 0 0xcc70 (rebased 0x4ae58), 994 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x81b8",
+    "size": 264,
+    "symbol": "_serial_message",
+    "source": "src/serial.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _serial_message at Hunk 0 0x81b8 (rebased 0x463a0), 264 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x8aa4",
+    "size": 708,
+    "symbol": "_try_serial",
+    "source": "src/serial.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _try_serial at Hunk 0 0x8aa4 (rebased 0x46c8c), 708 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xd052",
+    "size": 1566,
+    "symbol": "_get_message",
+    "source": "src/serial.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _get_message at Hunk 0 0xd052 (rebased 0x4b23a), 1566 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x82c0",
+    "size": 2020,
+    "symbol": "_two_players",
+    "source": "src/serial.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _two_players at Hunk 0 0x82c0 (rebased 0x464a8), 2020 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x31e2",
+    "size": 726,
+    "symbol": "_move_explorer",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _move_explorer at Hunk 0 0x31e2 (rebased 0x413ca), 726 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x34b8",
+    "size": 820,
+    "symbol": "_where_do_i_go",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _where_do_i_go at Hunk 0 0x34b8 (rebased 0x416a0), 820 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x4254",
+    "size": 590,
+    "symbol": "_set_town",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _set_town at Hunk 0 0x4254 (rebased 0x4243c), 590 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x44a2",
+    "size": 432,
+    "symbol": "_do_battle",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_battle at Hunk 0 0x44a2 (rebased 0x4268a), 432 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x4652",
+    "size": 1152,
+    "symbol": "_battle_over",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _battle_over at Hunk 0 0x4652 (rebased 0x4283a), 1152 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x37ec",
+    "size": 1558,
+    "symbol": "_move_magnet_peeps",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _move_magnet_peeps at Hunk 0 0x37ec (rebased 0x419d4), 1558 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x23b2",
+    "size": 3632,
+    "symbol": "_move_peeps",
+    "source": "src/peeps.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _move_peeps at Hunk 0 0x23b2 (rebased 0x4059a), 3632 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x110e",
+    "size": 2572,
+    "symbol": "_zoom_map",
+    "source": "src/map.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _zoom_map at Hunk 0 0x110e (rebased 0x3f2f6), 2572 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x0548",
+    "size": 1390,
+    "symbol": "_animate",
+    "source": "src/main.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _animate at Hunk 0 0x0548 (rebased 0x3e730), 1390 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xd7f8",
+    "size": 1986,
+    "symbol": "_do_action",
+    "source": "src/main.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _do_action at Hunk 0 0xd7f8 (rebased 0x4b9e0), 1986 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xaeec",
+    "size": 506,
+    "symbol": "_decode",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _decode at Hunk 0 0xaeec (rebased 0x490d4), 506 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x76e8",
+    "size": 584,
+    "symbol": "_get_name",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _get_name at Hunk 0 0x76e8 (rebased 0x458d0), 584 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x9c6e",
+    "size": 818,
+    "symbol": "_set_options",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _set_options at Hunk 0 0x9c6e (rebased 0x47e56), 818 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x729c",
+    "size": 1012,
+    "symbol": "_requester",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _requester at Hunk 0 0x729c (rebased 0x45484), 1012 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x9fa0",
+    "size": 1096,
+    "symbol": "_options",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _options at Hunk 0 0x9fa0 (rebased 0x48188), 1096 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xb202",
+    "size": 32,
+    "symbol": "_waitfor",
+    "source": "src/ui.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _waitfor at Hunk 0 0xb202 (rebased 0x493ea), 32 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x1e52",
+    "size": 1138,
+    "symbol": "_show_the_shield",
+    "source": "src/menus.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _show_the_shield at Hunk 0 0x1e52 (rebased 0x4003a), 1138 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xa4b0",
+    "size": 1300,
+    "symbol": "_end_game",
+    "source": "src/menus.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _end_game at Hunk 0 0xa4b0 (rebased 0x48698), 1300 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0xa9c4",
+    "size": 1058,
+    "symbol": "_won_conquest",
+    "source": "src/menus.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _won_conquest at Hunk 0 0xa9c4 (rebased 0x48bac), 1058 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x7930",
+    "size": 1718,
+    "symbol": "_save_load",
+    "source": "src/dialogs.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _save_load at Hunk 0 0x7930 (rebased 0x45b18), 1718 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x8e44",
+    "size": 1782,
+    "symbol": "_show_world",
+    "source": "src/dialogs.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _show_world at Hunk 0 0x8e44 (rebased 0x4702c), 1782 bytes."
+  },
+  {
+    "target": "populous.prg",
+    "offset": "0x953a",
+    "size": 1844,
+    "symbol": "_game_options",
+    "source": "src/dialogs.c",
+    "profile": "aztec36a-small",
+    "tier": "exact",
+    "evidence": "Retail HUNK_SYMBOL _game_options at Hunk 0 0x953a (rebased 0x47722), 1844 bytes."
+  }
+]

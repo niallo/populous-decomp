@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Wrapper around amitools vamos that safely handles non-.library OpenLibrary() probes
+(such as Manx Aztec C's optional OpenLibrary("environment", 0) call)."""
+
+from __future__ import annotations
+
+import sys
+from amitools.vamos.libmgr.cfg import LibMgrCfg
+from amitools.tools.vamos import main as vamos_main
+
+_orig_get_cfg = LibMgrCfg.get_cfg
+
+
+def _patched_get_cfg(self, names, allow_default=True):
+    try:
+        return _orig_get_cfg(self, names, allow_default=allow_default)
+    except ValueError:
+        return self.get_lib_default()
+
+
+LibMgrCfg.get_cfg = _patched_get_cfg
+
+if __name__ == "__main__":
+    raise SystemExit(vamos_main())

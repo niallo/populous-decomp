@@ -1,0 +1,10 @@
+.DS_Store
+build/
+*.zip
+*.adf
+*.ipf
+src/*.asm
+src/*.cnf
+__pycache__/
+*.pyc
+.venv/

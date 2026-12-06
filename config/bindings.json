@@ -1,0 +1,1738 @@
+{
+  "__H1_org": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x0",
+    "a4_disp": -32766,
+    "a4_disp_hex": "0x8002",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_PortName": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x23c",
+    "a4_disp": -32194,
+    "a4_disp_hex": "0x823e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_iff_bmhd": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x228",
+    "a4_disp": -32214,
+    "a4_disp_hex": "0x822a",
+    "evidence": "Initialized IFF BitMapHeader struct (320x220x4) in Hunk 1 at 0x228 (A4 disp 0x822a), referenced by _write_iff and _save_picture_body."
+  },
+  "_screen_origin": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x240",
+    "a4_disp": -32190,
+    "a4_disp_hex": "0x8242",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_p_addr": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x244",
+    "a4_disp": -32186,
+    "a4_disp_hex": "0x8246",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_prot_num5": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x248",
+    "a4_disp": -32182,
+    "a4_disp_hex": "0x824a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_tempo": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x24c",
+    "a4_disp": -32178,
+    "a4_disp_hex": "0x824e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_music_off": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x24e",
+    "a4_disp": -32176,
+    "a4_disp_hex": "0x8250",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_effect_off": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x250",
+    "a4_disp": -32174,
+    "a4_disp_hex": "0x8252",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_serial_off": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x252",
+    "a4_disp": -32172,
+    "a4_disp_hex": "0x8254",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_mode": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x254",
+    "a4_disp": -32170,
+    "a4_disp_hex": "0x8256",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_surender": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x256",
+    "a4_disp": -32168,
+    "a4_disp_hex": "0x8258",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_not_player": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x258",
+    "a4_disp": -32166,
+    "a4_disp_hex": "0x825a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_last_tree": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x25a",
+    "a4_disp": -32164,
+    "a4_disp_hex": "0x825c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_last_rock": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x25c",
+    "a4_disp": -32162,
+    "a4_disp_hex": "0x825e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_b_rates": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x25e",
+    "a4_disp": -32160,
+    "a4_disp_hex": "0x8260",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_tend_x": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x280",
+    "a4_disp": -32126,
+    "a4_disp_hex": "0x8282",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_tend_y": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x288",
+    "a4_disp": -32118,
+    "a4_disp_hex": "0x828a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_funny": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x290",
+    "a4_disp": -32110,
+    "a4_disp_hex": "0x8292",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_stats": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2b4",
+    "a4_disp": -32074,
+    "a4_disp_hex": "0x82b6",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_tutorial": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x310",
+    "a4_disp": -31982,
+    "a4_disp_hex": "0x8312",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_tutorial_game_mode": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x36c",
+    "a4_disp": -31890,
+    "a4_disp_hex": "0x836e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_map_colour": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x36e",
+    "a4_disp": -31888,
+    "a4_disp_hex": "0x8370",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_baud_rate": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x3b6",
+    "a4_disp": -31816,
+    "a4_disp_hex": "0x83b8",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_opposite": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x3b8",
+    "a4_disp": -31814,
+    "a4_disp_hex": "0x83ba",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_palette": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x3c8",
+    "a4_disp": -31798,
+    "a4_disp_hex": "0x83ca",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_to_delta": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x408",
+    "a4_disp": -31734,
+    "a4_disp_hex": "0x840a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_to_offset": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x41a",
+    "a4_disp": -31716,
+    "a4_disp_hex": "0x841c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_offset_vector": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x42a",
+    "a4_disp": -31700,
+    "a4_disp_hex": "0x842c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_prot_num3": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x45c",
+    "a4_disp": -31650,
+    "a4_disp_hex": "0x845e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_dir_sprite": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x460",
+    "a4_disp": -31646,
+    "a4_disp_hex": "0x8462",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_big_city": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x472",
+    "a4_disp": -31628,
+    "a4_disp_hex": "0x8474",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_mana_values": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x484",
+    "a4_disp": -31610,
+    "a4_disp_hex": "0x8486",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_prot_num2": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x4b0",
+    "a4_disp": -31566,
+    "a4_disp_hex": "0x84b2",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_pointer": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x4b4",
+    "a4_disp": -31562,
+    "a4_disp_hex": "0x84b6",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_game_mode": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x4b6",
+    "a4_disp": -31560,
+    "a4_disp_hex": "0x84b8",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_in_conquest": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x4b8",
+    "a4_disp": -31558,
+    "a4_disp_hex": "0x84ba",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_conquest": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x4ba",
+    "a4_disp": -31556,
+    "a4_disp_hex": "0x84bc",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_end_ok": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x4c4",
+    "a4_disp": -31546,
+    "a4_disp_hex": "0x84c6",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_end_cancel": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x4f2",
+    "a4_disp": -31500,
+    "a4_disp_hex": "0x84f4",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_option_text": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x520",
+    "a4_disp": -31454,
+    "a4_disp_hex": "0x8522",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_prot_num1": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x7a4",
+    "a4_disp": -30810,
+    "a4_disp_hex": "0x87a6",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_g_text": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x7a8",
+    "a4_disp": -30806,
+    "a4_disp_hex": "0x87aa",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_game_text": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x7ec",
+    "a4_disp": -30738,
+    "a4_disp_hex": "0x87ee",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_c_text": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xafa",
+    "a4_disp": -29956,
+    "a4_disp_hex": "0x8afc",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_con_text": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xdac",
+    "a4_disp": -29266,
+    "a4_disp_hex": "0x8dae",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_go_protect": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xe48",
+    "a4_disp": -29110,
+    "a4_disp_hex": "0x8e4a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_end_words": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xe4a",
+    "a4_disp": -29108,
+    "a4_disp_hex": "0x8e4c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_words": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xe54",
+    "a4_disp": -29098,
+    "a4_disp_hex": "0x8e56",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_end_text": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xe7c",
+    "a4_disp": -29058,
+    "a4_disp_hex": "0x8e7e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_set_text": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xfbe",
+    "a4_disp": -28736,
+    "a4_disp_hex": "0x8fc0",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_blank": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x11b8",
+    "a4_disp": -28230,
+    "a4_disp_hex": "0x91ba",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_blank_box": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x11d5",
+    "a4_disp": -28201,
+    "a4_disp_hex": "0x91d7",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_serial_text": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x11ea",
+    "a4_disp": -28180,
+    "a4_disp_hex": "0x91ec",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_start": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1582",
+    "a4_disp": -27260,
+    "a4_disp_hex": "0x9584",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_end": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1602",
+    "a4_disp": -27132,
+    "a4_disp_hex": "0x9604",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_mid": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1682",
+    "a4_disp": -27004,
+    "a4_disp_hex": "0x9684",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_a_flat": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1702",
+    "a4_disp": -26876,
+    "a4_disp_hex": "0x9704",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_ctp_": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x17b6",
+    "a4_disp": -26696,
+    "a4_disp_hex": "0x97b8",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__numdev": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1838",
+    "a4_disp": -26566,
+    "a4_disp_hex": "0x983a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__detach_name": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x183a",
+    "a4_disp": -26564,
+    "a4_disp_hex": "0x983c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__detach_curdir": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x183e",
+    "a4_disp": -26560,
+    "a4_disp_hex": "0x9840",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__H1_end": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1844",
+    "a4_disp": -26554,
+    "a4_disp_hex": "0x9846",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__H2_org": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1844",
+    "a4_disp": -26554,
+    "a4_disp_hex": "0x9846",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_dint": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1848",
+    "a4_disp": -26550,
+    "a4_disp_hex": "0x984a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_my_task": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x185e",
+    "a4_disp": -26528,
+    "a4_disp_hex": "0x9860",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_the_prot2": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1862",
+    "a4_disp": -26524,
+    "a4_disp_hex": "0x9864",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_sprite_data": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1866",
+    "a4_disp": -26520,
+    "a4_disp_hex": "0x9868",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_sprite_data_32": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x186a",
+    "a4_disp": -26516,
+    "a4_disp_hex": "0x986c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_blk_data": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x186e",
+    "a4_disp": -26512,
+    "a4_disp_hex": "0x9870",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_back_scr": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1872",
+    "a4_disp": -26508,
+    "a4_disp_hex": "0x9874",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_screen_pointer": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1876",
+    "a4_disp": -26504,
+    "a4_disp_hex": "0x9878",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_copper_list": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1882",
+    "a4_disp": -26492,
+    "a4_disp_hex": "0x9884",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_spare_cl": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x188e",
+    "a4_disp": -26480,
+    "a4_disp_hex": "0x9890",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_fb": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1892",
+    "a4_disp": -26476,
+    "a4_disp_hex": "0x9894",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_start_of_game": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1896",
+    "a4_disp": -26472,
+    "a4_disp_hex": "0x9898",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_sprites_in": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1898",
+    "a4_disp": -26470,
+    "a4_disp_hex": "0x989a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_serial": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x189a",
+    "a4_disp": -26468,
+    "a4_disp_hex": "0x989c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_GfxBase": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19a2",
+    "a4_disp": -26204,
+    "a4_disp_hex": "0x99a4",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_mouse_limit": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19a6",
+    "a4_disp": -26200,
+    "a4_disp_hex": "0x99a8",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_mousex": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19a8",
+    "a4_disp": -26198,
+    "a4_disp_hex": "0x99aa",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_IntuitionBase": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19aa",
+    "a4_disp": -26196,
+    "a4_disp_hex": "0x99ac",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_big_mousex": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19ae",
+    "a4_disp": -26192,
+    "a4_disp_hex": "0x99b0",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_big_mousey": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19b0",
+    "a4_disp": -26190,
+    "a4_disp_hex": "0x99b2",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_serial_inter_1": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19b2",
+    "a4_disp": -26188,
+    "a4_disp_hex": "0x99b4",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_serial_inter_2": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19c8",
+    "a4_disp": -26166,
+    "a4_disp_hex": "0x99ca",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_pal": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19de",
+    "a4_disp": -26144,
+    "a4_disp_hex": "0x99e0",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_seed": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19e0",
+    "a4_disp": -26142,
+    "a4_disp_hex": "0x99e2",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_start_seed": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19e2",
+    "a4_disp": -26140,
+    "a4_disp_hex": "0x99e4",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_ground_in": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19e4",
+    "a4_disp": -26138,
+    "a4_disp_hex": "0x99e6",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_w_screen": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19e6",
+    "a4_disp": -26136,
+    "a4_disp_hex": "0x99e8",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_d_screen": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19ea",
+    "a4_disp": -26132,
+    "a4_disp_hex": "0x99ec",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_xoff": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19ee",
+    "a4_disp": -26128,
+    "a4_disp_hex": "0x99f0",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_yoff": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19f0",
+    "a4_disp": -26126,
+    "a4_disp_hex": "0x99f2",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_player": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19f2",
+    "a4_disp": -26124,
+    "a4_disp_hex": "0x99f4",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_magnet": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x19f4",
+    "a4_disp": -26122,
+    "a4_disp_hex": "0x99f6",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_beat_two": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1a14",
+    "a4_disp": -26090,
+    "a4_disp_hex": "0x9a16",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_tempo_now": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1a16",
+    "a4_disp": -26088,
+    "a4_disp_hex": "0x9a18",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_toggle": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1a18",
+    "a4_disp": -26086,
+    "a4_disp_hex": "0x9a1a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_no_sprites": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1a1a",
+    "a4_disp": -26084,
+    "a4_disp_hex": "0x9a1c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_ok_to_build": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1a1c",
+    "a4_disp": -26082,
+    "a4_disp_hex": "0x9a1e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_sound_effect": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1a1e",
+    "a4_disp": -26080,
+    "a4_disp_hex": "0x9a20",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_sprite": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1a20",
+    "a4_disp": -26078,
+    "a4_disp_hex": "0x9a22",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_pause": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1c20",
+    "a4_disp": -25566,
+    "a4_disp_hex": "0x9c22",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_paint_map": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1c22",
+    "a4_disp": -25564,
+    "a4_disp_hex": "0x9c24",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_peeps": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x1c24",
+    "a4_disp": -25562,
+    "a4_disp_hex": "0x9c26",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_no_peeps": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e5c",
+    "a4_disp": -20898,
+    "a4_disp_hex": "0xae5e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_view_timer": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e5e",
+    "a4_disp": -20896,
+    "a4_disp_hex": "0xae60",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_left_button": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e60",
+    "a4_disp": -20894,
+    "a4_disp_hex": "0xae62",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_right_button": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e62",
+    "a4_disp": -20892,
+    "a4_disp_hex": "0xae64",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_old_view_who": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e64",
+    "a4_disp": -20890,
+    "a4_disp_hex": "0xae66",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_view_who": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e66",
+    "a4_disp": -20888,
+    "a4_disp_hex": "0xae68",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_game_turn": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e68",
+    "a4_disp": -20886,
+    "a4_disp_hex": "0xae6a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_inkey": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e6a",
+    "a4_disp": -20884,
+    "a4_disp_hex": "0xae6c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_mousey": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e6c",
+    "a4_disp": -20882,
+    "a4_disp_hex": "0xae6e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_funny_done": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e6e",
+    "a4_disp": -20880,
+    "a4_disp_hex": "0xae70",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_score": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e70",
+    "a4_disp": -20878,
+    "a4_disp_hex": "0xae72",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_devil_magnet": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e74",
+    "a4_disp": -20874,
+    "a4_disp_hex": "0xae76",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_god_magnet": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e76",
+    "a4_disp": -20872,
+    "a4_disp_hex": "0xae78",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_battle_won": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e78",
+    "a4_disp": -20870,
+    "a4_disp_hex": "0xae7a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_level_number": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e7c",
+    "a4_disp": -20866,
+    "a4_disp_hex": "0xae7e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_war": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e7e",
+    "a4_disp": -20864,
+    "a4_disp_hex": "0xae80",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_the_prot3": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e80",
+    "a4_disp": -20862,
+    "a4_disp_hex": "0xae82",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_alt": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x2e84",
+    "a4_disp": -20858,
+    "a4_disp_hex": "0xae86",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_map_blk": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x4f86",
+    "a4_disp": -12408,
+    "a4_disp_hex": "0xcf88",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_map_alt": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x5f86",
+    "a4_disp": -8312,
+    "a4_disp_hex": "0xdf88",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_map_bk2": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x6f86",
+    "a4_disp": -4216,
+    "a4_disp_hex": "0xef88",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_map_steps": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x7f86",
+    "a4_disp": -120,
+    "a4_disp_hex": "0xff88",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_map_who": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0x9f86",
+    "a4_disp": 8072,
+    "a4_disp_hex": "0x1f88",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_build_count": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xaf86",
+    "a4_disp": 12168,
+    "a4_disp_hex": "0x2f88",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_xmin": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xaf88",
+    "a4_disp": 12170,
+    "a4_disp_hex": "0x2f8a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_xmax": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xaf8a",
+    "a4_disp": 12172,
+    "a4_disp_hex": "0x2f8c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_ymin": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xaf8c",
+    "a4_disp": 12174,
+    "a4_disp_hex": "0x2f8e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_ymax": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xaf8e",
+    "a4_disp": 12176,
+    "a4_disp_hex": "0x2f90",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_view_fight": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xaf90",
+    "a4_disp": 12178,
+    "a4_disp_hex": "0x2f92",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_view_people": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xaf92",
+    "a4_disp": 12180,
+    "a4_disp_hex": "0x2f94",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_weapons_order": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xaf94",
+    "a4_disp": 12182,
+    "a4_disp_hex": "0x2f96",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_effect": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xafaa",
+    "a4_disp": 12204,
+    "a4_disp_hex": "0x2fac",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_last_fire": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xafac",
+    "a4_disp": 12206,
+    "a4_disp_hex": "0x2fae",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_walk_death": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xafae",
+    "a4_disp": 12208,
+    "a4_disp_hex": "0x2fb0",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_a_flat_block": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xafb0",
+    "a4_disp": 12210,
+    "a4_disp_hex": "0x2fb2",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_cheat": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xafb2",
+    "a4_disp": 12212,
+    "a4_disp_hex": "0x2fb4",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_mana_add": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xafb4",
+    "a4_disp": 12214,
+    "a4_disp_hex": "0x2fb6",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_weapons_add": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xafca",
+    "a4_disp": 12236,
+    "a4_disp_hex": "0x2fcc",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_population_add": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xafe0",
+    "a4_disp": 12258,
+    "a4_disp_hex": "0x2fe2",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_all_of_city": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xaff6",
+    "a4_disp": 12280,
+    "a4_disp_hex": "0x2ff8",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_battle_add1": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xaff8",
+    "a4_disp": 12282,
+    "a4_disp_hex": "0x2ffa",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_battle_add2": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb00e",
+    "a4_disp": 12304,
+    "a4_disp_hex": "0x3010",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_cur_y": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb024",
+    "a4_disp": 12326,
+    "a4_disp_hex": "0x3026",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_cur_x": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb026",
+    "a4_disp": 12328,
+    "a4_disp_hex": "0x3028",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_asckey": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb028",
+    "a4_disp": 12330,
+    "a4_disp_hex": "0x302a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_drawer": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb02a",
+    "a4_disp": 12332,
+    "a4_disp_hex": "0x302c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_filename": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb03e",
+    "a4_disp": 12352,
+    "a4_disp_hex": "0x3040",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_saved": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb052",
+    "a4_disp": 12372,
+    "a4_disp_hex": "0x3054",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_quick_io": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb054",
+    "a4_disp": 12374,
+    "a4_disp_hex": "0x3056",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_message": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb056",
+    "a4_disp": 12376,
+    "a4_disp_hex": "0x3058",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_bring_up_two": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb07e",
+    "a4_disp": 12416,
+    "a4_disp_hex": "0x3080",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_land_checksum": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb080",
+    "a4_disp": 12418,
+    "a4_disp_hex": "0x3082",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_use_modem": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb082",
+    "a4_disp": 12420,
+    "a4_disp_hex": "0x3084",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_login": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb084",
+    "a4_disp": 12422,
+    "a4_disp_hex": "0x3086",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_new_map": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb098",
+    "a4_disp": 12442,
+    "a4_disp_hex": "0x309a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_the_prot4": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb09a",
+    "a4_disp": 12444,
+    "a4_disp_hex": "0x309c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_tcmap": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb09e",
+    "a4_disp": 12448,
+    "a4_disp_hex": "0x30a0",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_sprite_list": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb0de",
+    "a4_disp": 12512,
+    "a4_disp_hex": "0x30e0",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_shift": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb0fe",
+    "a4_disp": 12544,
+    "a4_disp_hex": "0x3100",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_dummy_bitmap": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb100",
+    "a4_disp": 12546,
+    "a4_disp_hex": "0x3102",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_work_screen": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb128",
+    "a4_disp": 12586,
+    "a4_disp_hex": "0x312a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_a_sprite": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb12c",
+    "a4_disp": 12590,
+    "a4_disp_hex": "0x312e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_mmousex": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb14c",
+    "a4_disp": 12622,
+    "a4_disp_hex": "0x314e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_mmousey": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb14e",
+    "a4_disp": 12624,
+    "a4_disp_hex": "0x3150",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_music_now": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb150",
+    "a4_disp": 12626,
+    "a4_disp_hex": "0x3152",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_music": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb152",
+    "a4_disp": 12628,
+    "a4_disp_hex": "0x3154",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_sound_in": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb154",
+    "a4_disp": 12630,
+    "a4_disp_hex": "0x3156",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_p_done": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb156",
+    "a4_disp": 12632,
+    "a4_disp_hex": "0x3158",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_all_sample_length": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb158",
+    "a4_disp": 12634,
+    "a4_disp_hex": "0x315a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_all_sample": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb15c",
+    "a4_disp": 12638,
+    "a4_disp_hex": "0x315e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_ioas": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb160",
+    "a4_disp": 12642,
+    "a4_disp_hex": "0x3162",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_allocationMap": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb170",
+    "a4_disp": 12658,
+    "a4_disp_hex": "0x3172",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_measures": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb172",
+    "a4_disp": 12660,
+    "a4_disp_hex": "0x3174",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_sequn": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb176",
+    "a4_disp": 12664,
+    "a4_disp_hex": "0x3178",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_seqlen": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb376",
+    "a4_disp": 13176,
+    "a4_disp_hex": "0x3378",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_measln": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb378",
+    "a4_disp": 13178,
+    "a4_disp_hex": "0x337a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_sams": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb3f8",
+    "a4_disp": 13306,
+    "a4_disp_hex": "0x33fa",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_drumkit": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb538",
+    "a4_disp": 13626,
+    "a4_disp_hex": "0x353a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_measure_length": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb53c",
+    "a4_disp": 13630,
+    "a4_disp_hex": "0x353e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_no_sounds": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb540",
+    "a4_disp": 13634,
+    "a4_disp_hex": "0x3542",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_curseq": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb542",
+    "a4_disp": 13636,
+    "a4_disp_hex": "0x3544",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_curbeat": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb544",
+    "a4_disp": 13638,
+    "a4_disp_hex": "0x3546",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_curtime": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb546",
+    "a4_disp": 13640,
+    "a4_disp_hex": "0x3548",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_curmeas": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb548",
+    "a4_disp": 13642,
+    "a4_disp_hex": "0x354a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_Soundpri": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb54c",
+    "a4_disp": 13646,
+    "a4_disp_hex": "0x354e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_dinter": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb554",
+    "a4_disp": 13654,
+    "a4_disp_hex": "0x3556",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_done_prot": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb558",
+    "a4_disp": 13658,
+    "a4_disp_hex": "0x355a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_dump_screen_number": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb55a",
+    "a4_disp": 13660,
+    "a4_disp_hex": "0x355c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_quake_count": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb55c",
+    "a4_disp": 13662,
+    "a4_disp_hex": "0x355e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__savsp": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb55e",
+    "a4_disp": 13664,
+    "a4_disp_hex": "0x3560",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_SysBase": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb562",
+    "a4_disp": 13668,
+    "a4_disp_hex": "0x3564",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_DOSBase": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb566",
+    "a4_disp": 13672,
+    "a4_disp_hex": "0x3568",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__devtab": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb56a",
+    "a4_disp": 13676,
+    "a4_disp_hex": "0x356c",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__stkbase": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb56e",
+    "a4_disp": 13680,
+    "a4_disp_hex": "0x3570",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_Enable_Abort": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb572",
+    "a4_disp": 13684,
+    "a4_disp_hex": "0x3574",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_WBenchMsg": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb574",
+    "a4_disp": 13686,
+    "a4_disp_hex": "0x3576",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__argv": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb578",
+    "a4_disp": 13690,
+    "a4_disp_hex": "0x357a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__argc": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb57c",
+    "a4_disp": 13694,
+    "a4_disp_hex": "0x357e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__arg_len": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb57e",
+    "a4_disp": 13696,
+    "a4_disp_hex": "0x3580",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__arg_lin": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb580",
+    "a4_disp": 13698,
+    "a4_disp_hex": "0x3582",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_IconBase": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb584",
+    "a4_disp": 13702,
+    "a4_disp_hex": "0x3586",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_cls_": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb588",
+    "a4_disp": 13706,
+    "a4_disp_hex": "0x358a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__cln": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb58c",
+    "a4_disp": 13710,
+    "a4_disp_hex": "0x358e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__trapaddr": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb590",
+    "a4_disp": 13714,
+    "a4_disp_hex": "0x3592",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__oldtrap": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb594",
+    "a4_disp": 13718,
+    "a4_disp_hex": "0x3596",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_MathTransBase": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb598",
+    "a4_disp": 13722,
+    "a4_disp_hex": "0x359a",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_MathBase": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb59c",
+    "a4_disp": 13726,
+    "a4_disp_hex": "0x359e",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_MathIeeeDoubBasBase": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb5a0",
+    "a4_disp": 13730,
+    "a4_disp_hex": "0x35a2",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_MathIeeeDoubTransBase": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb5a4",
+    "a4_disp": 13734,
+    "a4_disp_hex": "0x35a6",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "_errno": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb5a8",
+    "a4_disp": 13738,
+    "a4_disp_hex": "0x35aa",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  },
+  "__H2_end": {
+    "target": "populous.prg",
+    "hunk": 1,
+    "offset": "0xb5ac",
+    "a4_disp": 13742,
+    "a4_disp_hex": "0x35ae",
+    "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)"
+  }
+}

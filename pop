@@ -1,0 +1,707 @@
+#!/usr/bin/env python3
+"""Populous (Amiga) C source recovery workbench CLI."""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+REPO_ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+from amiga_obj import compare_function, parse_aztec36_object  # noqa: E402
+from asm_index import (  # noqa: E402
+    TARGET_META,
+    discover_functions,
+    extract_strings,
+    load_asm_lines,
+    normalize_target,
+)
+from hunk import AZTEC_A4_BIAS, parse_hunk_executable, to_signed16  # noqa: E402
+from ipf_extract import (  # noqa: E402
+    PINNED_SHA256,
+    decode_ipf_to_adf,
+    extract_adf_tree,
+    load_ipf_bytes,
+    sha256_bytes,
+)
+
+BUILD_DIR = REPO_ROOT / "build"
+RETAIL_DIR = BUILD_DIR / "retail"
+CONFIG_DIR = REPO_ROOT / "config"
+
+
+def _find_default_ipf() -> Optional[Path]:
+    candidates = [
+        REPO_ROOT / "amgia-hit-squad-1993" / "hs_amiga.zip",
+        REPO_ROOT / "amiga-hit-squad-1993" / "hs_amiga.zip",
+        REPO_ROOT / "hs_amiga.zip",
+        REPO_ROOT / "Populous.ipf",
+    ]
+    for cand in candidates:
+        if cand.is_file():
+            return cand
+    return None
+
+
+def _ensure_json(path: Path, default_obj: object) -> None:
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(default_obj, indent=2) + "\n", encoding="utf-8")
+
+
+def _load_json(path: Path, default_obj: object) -> object:
+    if not path.exists():
+        return default_obj
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def cmd_setup(args: argparse.Namespace) -> int:
+    source = Path(args.ipf).expanduser() if args.ipf else _find_default_ipf()
+    if source is None or not source.is_file():
+        print(
+            "error: could not locate Populous Hit Squad 1993 IPF/zip; pass --ipf PATH",
+            file=sys.stderr,
+        )
+        return 1
+
+    print(f"Loading IPF from {source} ...")
+    ipf_bytes = load_ipf_bytes(source)
+    ipf_sha = sha256_bytes(ipf_bytes)
+    if ipf_sha != PINNED_SHA256["Populous.ipf"]:
+        print(
+            f"error: Populous.ipf SHA-256 mismatch: got {ipf_sha}, "
+            f"expected {PINNED_SHA256['Populous.ipf']}",
+            file=sys.stderr,
+        )
+        return 1
+
+    adf_bytes, ipf_meta = decode_ipf_to_adf(ipf_bytes)
+    adf_sha = sha256_bytes(adf_bytes)
+    if adf_sha != PINNED_SHA256["populous_hs.adf"]:
+        print(
+            f"error: decoded ADF SHA-256 mismatch: got {adf_sha}, "
+            f"expected {PINNED_SHA256['populous_hs.adf']}",
+            file=sys.stderr,
+        )
+        return 1
+
+    RETAIL_DIR.mkdir(parents=True, exist_ok=True)
+    adf_path = RETAIL_DIR / "populous_hs.adf"
+    adf_path.write_bytes(adf_bytes)
+
+    files_dir = RETAIL_DIR / "files"
+    extracted = extract_adf_tree(adf_bytes, files_dir)
+
+    # Verify both retail executables
+    for exe_name in ("populous.prg", "populous"):
+        exe_path = files_dir / exe_name
+        if not exe_path.is_file():
+            print(f"error: missing {exe_name} in extracted ADF", file=sys.stderr)
+            return 1
+        actual = sha256_bytes(exe_path.read_bytes())
+        expected = PINNED_SHA256[exe_name]
+        if actual != expected:
+            print(
+                f"error: {exe_name} SHA-256 mismatch: got {actual}, expected {expected}",
+                file=sys.stderr,
+            )
+            return 1
+
+    # Parse both executables and write build/index.json
+    prg_exe = parse_hunk_executable(files_dir / "populous.prg")
+    main_exe = parse_hunk_executable(files_dir / "populous")
+
+    index = {
+        "sps_id": ipf_meta.get("sps_id"),
+        "ipf_sha256": ipf_sha,
+        "adf_sha256": adf_sha,
+        "files_extracted": len(extracted),
+        "targets": {},
+    }
+    for tname, exe in (("populous.prg", prg_exe), ("populous", main_exe)):
+        a4_off = exe.detect_a4_offset()
+        index["targets"][tname] = {
+            "path": str((files_dir / tname).relative_to(REPO_ROOT)),
+            "sha256": PINNED_SHA256[tname],
+            "a4_offset": a4_off,
+            "hunks": [
+                {
+                    "index": h.index,
+                    "kind": h.kind,
+                    "mem_type": h.mem_type,
+                    "file_size": len(h.data),
+                    "alloc_size": h.alloc_size,
+                    "reloc32_count": len(h.reloc32),
+                    "symbol_count": len(h.symbols),
+                }
+                for h in exe.hunks
+            ],
+        }
+    (BUILD_DIR / "index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
+
+    # Seed starter config files without clobbering existing edits
+    CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    _ensure_json(CONFIG_DIR / "claims.json", [])
+    _ensure_json(CONFIG_DIR / "compile-only.json", [])
+    _ensure_json(
+        CONFIG_DIR / "profiles.json",
+        {
+            "aztec36a-small": [
+                "vamos",
+                "build/toolchain/aztec36a/bin/cc",
+                "+C",
+                "+D",
+                "-Iinclude",
+                "-o",
+                "{object}",
+                "{source}",
+            ],
+            "vasm-hand-asm": [
+                "vasmm68k_mot",
+                "-Fhunk",
+                "-kick1hunks",
+                "-ldots",
+                "-no-opt",
+                "-o",
+                "{object}",
+                "{source}",
+            ],
+            "clang-host-check": [
+                "clang",
+                "-std=c89",
+                "-Wall",
+                "-Wextra",
+                "-Iinclude",
+                "-c",
+                "{source}",
+                "-o",
+                "{object}",
+            ],
+        },
+    )
+
+    # Seed config/bindings.json from populous.prg HUNK_SYMBOL (Hunk 1 data/BSS symbols)
+    bindings_path = CONFIG_DIR / "bindings.json"
+    if not bindings_path.exists() or args.reseed_bindings:
+        a4_off = prg_exe.detect_a4_offset() or AZTEC_A4_BIAS
+        bindings: Dict[str, dict] = {}
+        for name, off in sorted(prg_exe.hunks[1].symbols, key=lambda x: x[1]):
+            disp = to_signed16(off - a4_off)
+            bindings[name] = {
+                "target": "populous.prg",
+                "hunk": 1,
+                "offset": f"0x{off:x}",
+                "a4_disp": disp,
+                "a4_disp_hex": f"0x{disp & 0xFFFF:04x}",
+                "evidence": "Retail HUNK_SYMBOL entry in populous.prg (SPS #2898)",
+            }
+        bindings_path.write_text(json.dumps(bindings, indent=2) + "\n", encoding="utf-8")
+        print(f"Seeded {len(bindings)} Hunk 1 data/BSS bindings in config/bindings.json")
+
+    print(f"Setup complete: SPS #{ipf_meta.get('sps_id')} ({len(extracted)} files extracted)")
+    print(f"  populous.prg : {PINNED_SHA256['populous.prg'][:16]}... (474 symbols)")
+    print(f"  populous     : {PINNED_SHA256['populous'][:16]}... (stripped)")
+    return 0
+
+
+def _require_setup() -> dict:
+    idx_path = BUILD_DIR / "index.json"
+    if not idx_path.is_file():
+        print("error: retail binaries not extracted yet; run `./pop setup` first", file=sys.stderr)
+        sys.exit(1)
+    return json.loads(idx_path.read_text(encoding="utf-8"))
+
+
+def cmd_info(_args: argparse.Namespace) -> int:
+    idx = _require_setup()
+    print(f"Populous (Amiga) Recovery Workbench — SPS #{idx['sps_id']} (Hit Squad 1993 v2.7)")
+    print(f"  IPF SHA-256 : {idx['ipf_sha256']}")
+    print(f"  ADF SHA-256 : {idx['adf_sha256']} ({idx['files_extracted']} files extracted)")
+    print()
+    for tname, tinfo in idx["targets"].items():
+        a4 = tinfo["a4_offset"]
+        a4_str = f"0x{a4:x} (+{a4})" if a4 is not None else "n/a"
+        print(f"Target: {tname}  sha256={tinfo['sha256'][:16]}...  A4={a4_str}")
+        for h in tinfo["hunks"]:
+            print(
+                f"  Hunk {h['index']} ({h['kind']:4s}, {h['mem_type']:4s}): "
+                f"file={h['file_size']:6d} B  alloc={h['alloc_size']:6d} B  "
+                f"reloc32={h['reloc32_count']:3d}  symbols={h['symbol_count']:3d}"
+            )
+    print()
+    print("Toolchain status:")
+    local_bins = {
+        "vamos": REPO_ROOT / ".venv" / "bin" / "vamos",
+        "vasmm68k_mot": BUILD_DIR / "toolchain" / "bin" / "vasmm68k_mot",
+        "vlink": BUILD_DIR / "toolchain" / "bin" / "vlink",
+        "ira": BUILD_DIR / "toolchain" / "bin" / "ira",
+    }
+    for tool in ("vamos", "vasmm68k_mot", "vlink", "ira", "clang", "python3"):
+        loc = (
+            str(local_bins[tool].relative_to(REPO_ROOT))
+            if tool in local_bins and local_bins[tool].is_file()
+            else shutil.which(tool)
+        )
+        status = loc if loc else "MISSING"
+        print(f"  {tool:14s}: {status}")
+    aztec_cc = BUILD_DIR / "toolchain" / "aztec36a" / "bin" / "cc"
+    print(
+        f"  {'aztec36a/cc':14s}: "
+        f"{aztec_cc.relative_to(REPO_ROOT) if aztec_cc.is_file() else 'NOT STAGED'}"
+    )
+    return 0
+
+
+def cmd_asm(args: argparse.Namespace) -> int:
+    _require_setup()
+    target = normalize_target(args.target)
+    exe = parse_hunk_executable(REPO_ROOT / TARGET_META[target]["retail"])
+    code_size = len(exe.hunks[0].data)
+    funcs = discover_functions(REPO_ROOT, target, code_size, exe.hunks[0].symbols or None)
+    lines = load_asm_lines(REPO_ROOT, target)
+
+    # Resolve spec as either symbol name or hex/int offset
+    spec = args.spec
+    start_off: Optional[int] = None
+    size: Optional[int] = int(args.size, 0) if args.size else None
+
+    for f in funcs:
+        if f.name == spec or f.name.lstrip("_") == spec:
+            start_off = f.offset
+            if size is None:
+                size = f.size
+            break
+
+    if start_off is None:
+        try:
+            start_off = int(spec, 0)
+        except ValueError:
+            print(f"error: unknown symbol or offset {spec!r} in {target}", file=sys.stderr)
+            return 1
+        if size is None:
+            size = 0x80
+
+    end_off = start_off + size
+    rebase = TARGET_META[target]["rebase"]
+    print(
+        f"; {target} Hunk 0 [0x{start_off:x}..0x{end_off:x}) ({size} bytes)"
+        + (f"  [rebased 0x{start_off + rebase:x}..0x{end_off + rebase:x})" if rebase else "")
+    )
+
+    in_range = False
+    pending_non_addr: List[str] = []
+    for ln in lines:
+        if ln.section != "CODE":
+            continue
+        if ln.addr is not None:
+            if start_off <= ln.addr < end_off:
+                if not in_range:
+                    # Emit any immediately preceding label for start_off
+                    for pl in pending_non_addr[-1:]:
+                        print(pl)
+                    in_range = True
+                else:
+                    for pl in pending_non_addr:
+                        print(pl)
+                pending_non_addr.clear()
+                print(ln.text)
+            elif ln.addr >= end_off:
+                break
+            else:
+                pending_non_addr.clear()
+        else:
+            if in_range or ln.label:
+                pending_non_addr.append(ln.text)
+    return 0
+
+
+def cmd_xrefs(args: argparse.Namespace) -> int:
+    _require_setup()
+    target = normalize_target(args.target)
+    lines = load_asm_lines(REPO_ROOT, target)
+    pat = re.compile(r"\b" + re.escape(args.symbol) + r"\b")
+    cur_func = "<top>"
+    hits = 0
+    for ln in lines:
+        if ln.label and not ln.label.startswith("LAB_"):
+            cur_func = ln.label
+        if pat.search(ln.text) and ln.label != args.symbol:
+            addr_s = f"0x{ln.addr:05x}" if ln.addr is not None else "       "
+            print(f"L{ln.lineno:<5d} {ln.section:4s} {addr_s} [{cur_func}]  {ln.text.strip()}")
+            hits += 1
+    print(f"\nTotal xrefs for {args.symbol} in {target}: {hits}")
+    return 0
+
+
+def cmd_strings(args: argparse.Namespace) -> int:
+    _require_setup()
+    target = normalize_target(args.target)
+    needle = (args.filter or "").lower()
+    rows = extract_strings(REPO_ROOT, target)
+    count = 0
+    for sec, addr, lit in rows:
+        if needle and needle not in lit.lower():
+            continue
+        print(f"{sec:4s} 0x{addr:05x}  {lit!r}")
+        count += 1
+    print(f"\nTotal strings matched: {count}")
+    return 0
+
+
+def cmd_queue(args: argparse.Namespace) -> int:
+    _require_setup()
+    target = normalize_target(args.target)
+    exe = parse_hunk_executable(REPO_ROOT / TARGET_META[target]["retail"])
+    code_size = len(exe.hunks[0].data)
+    funcs = discover_functions(REPO_ROOT, target, code_size, exe.hunks[0].symbols or None)
+
+    claims = _load_json(CONFIG_DIR / "claims.json", [])
+    claimed = {
+        (c["target"], c["symbol"]) for c in claims if isinstance(c, dict) and "symbol" in c
+    }
+
+    filtered = []
+    for f in funcs:
+        if (target, f.name) in claimed:
+            continue
+        if args.kind != "all" and f.kind != args.kind:
+            continue
+        if args.kind == "all" and f.kind in ("crt", "data"):
+            continue
+        filtered.append(f)
+
+    # Leaf-first (fewest callees), then smallest size
+    if args.sort == "offset":
+        filtered.sort(key=lambda f: f.offset)
+    elif args.sort == "size":
+        filtered.sort(key=lambda f: (f.size, f.offset))
+    else:
+        filtered.sort(key=lambda f: (len(f.callees), f.size, f.offset))
+
+    print(
+        f"{'OFFSET':>8s} {'SIZE':>6s} {'KIND':>4s} {'IN':>3s} {'OUT':>3s}  SYMBOL"
+    )
+    print("-" * 56)
+    for f in filtered[: args.limit]:
+        print(
+            f"0x{f.offset:06x} {f.size:6d} {f.kind:>4s} "
+            f"{len(f.callers):3d} {len(f.callees):3d}  {f.name}"
+        )
+    print(f"\nShowing {min(len(filtered), args.limit)} of {len(filtered)} unclaimed functions in {target}")
+    return 0
+
+
+def cmd_status(args: argparse.Namespace) -> int:
+    _require_setup()
+    claims = _load_json(CONFIG_DIR / "claims.json", [])
+    bindings = _load_json(CONFIG_DIR / "bindings.json", {})
+
+    if args.audit_names:
+        bad = []
+        bad_re = re.compile(r"^(?:_?sub_|_?f_|_?var_|_?LAB_)[0-9a-fA-F]+$")
+        for c in claims:
+            if bad_re.match(c.get("symbol", "")):
+                bad.append(("claim", c["symbol"], c.get("source", "")))
+        for sym in bindings:
+            if bad_re.match(sym):
+                bad.append(("binding", sym, "config/bindings.json"))
+        if bad:
+            print("Placeholder names found:")
+            for kind, sym, where in bad:
+                print(f"  [{kind}] {sym} ({where})")
+            return 1
+        print("Name audit passed: 0 hex placeholder symbols in claims/bindings.")
+        return 0
+
+    for target in ("populous.prg", "populous"):
+        exe = parse_hunk_executable(REPO_ROOT / TARGET_META[target]["retail"])
+        code_size = len(exe.hunks[0].data)
+        funcs = discover_functions(REPO_ROOT, target, code_size, exe.hunks[0].symbols or None)
+        by_kind: Dict[str, List] = {"c": [], "asm": [], "crt": [], "data": []}
+        for f in funcs:
+            by_kind.setdefault(f.kind, []).append(f)
+
+        t_claims = [c for c in claims if c.get("target") == target]
+        exact_bytes = sum(c.get("size", 0) for c in t_claims if c.get("tier") == "exact")
+        beh_bytes = sum(c.get("size", 0) for c in t_claims if c.get("tier") == "behavioral")
+        c_bytes = sum(f.size for f in by_kind["c"])
+        asm_bytes = sum(f.size for f in by_kind["asm"])
+        crt_bytes = sum(f.size for f in by_kind["crt"])
+        data_bytes = sum(f.size for f in by_kind["data"])
+
+        print(f"=== {target} (Hunk 0 CODE = {code_size:,} bytes) ===")
+        print(
+            f"  Functions : {len(by_kind['c']):3d} C ({c_bytes:,} B), "
+            f"{len(by_kind['asm']):3d} hand-asm ({asm_bytes:,} B), "
+            f"{len(by_kind['crt']):3d} CRT/OS ({crt_bytes:,} B), "
+            f"{len(by_kind['data']):2d} inline-data ({data_bytes:,} B)"
+        )
+        print(
+            f"  Recovered : {len(t_claims)} claims "
+            f"(exact={exact_bytes:,} B / {100.0 * exact_bytes / max(1, c_bytes):.2f}% of C, "
+            f"behavioral={beh_bytes:,} B)"
+        )
+    print(f"\nBindings in config/bindings.json: {len(bindings)}")
+    return 0
+
+
+def _format_hex_diff(retail: bytes, cand: bytes, base_off: int) -> str:
+    lines: List[str] = []
+    max_len = max(len(retail), len(cand))
+    for off in range(0, max_len, 16):
+        r_chunk = retail[off : off + 16]
+        c_chunk = cand[off : off + 16]
+        if r_chunk != c_chunk:
+            lines.append(f"  +0x{off:04x} (0x{base_off + off:05x})")
+            lines.append(f"    retail: {r_chunk.hex(' ', 2)}")
+            lines.append(f"    cand  : {c_chunk.hex(' ', 2)}")
+    return "\n".join(lines)
+
+
+def _load_target_context(target: str) -> Tuple[bytes, Dict[str, int], Dict[str, dict]]:
+    exe = parse_hunk_executable(REPO_ROOT / TARGET_META[target]["retail"])
+    code_bytes = exe.hunks[0].data
+    code_syms = {name: off for name, off in exe.hunks[0].symbols}
+    # Merge claimed symbols for stripped targets
+    claims = _load_json(CONFIG_DIR / "claims.json", [])
+    for c in claims:
+        if c.get("target") == target and "symbol" in c and "offset" in c:
+            code_syms[c["symbol"]] = int(c["offset"], 0)
+    bindings = _load_json(CONFIG_DIR / "bindings.json", {})
+    t_bindings = {
+        k: v for k, v in bindings.items() if isinstance(v, dict) and v.get("target") == target
+    }
+    # Automatically index Aztec C large-code jump-table thunks in Hunk 1 (4ef9 <u32 code_off>)
+    if len(exe.hunks) >= 2:
+        a4_off = exe.detect_a4_offset() or AZTEC_A4_BIAS
+        code_by_off = {off: name for name, off in code_syms.items()}
+        h1 = exe.hunks[1]
+        for roff, target_hunk in h1.reloc32:
+            if target_hunk == 0 and roff >= 2 and roff + 4 <= len(h1.data):
+                if h1.data[roff - 2 : roff] == b"\x4e\xf9":
+                    target_code_off = int.from_bytes(h1.data[roff : roff + 4], "big")
+                    sym_name = code_by_off.get(target_code_off)
+                    if sym_name:
+                        thunk_key = "__" + sym_name
+                        if thunk_key not in t_bindings:
+                            t_bindings[thunk_key] = {
+                                "target": target,
+                                "hunk": 1,
+                                "offset": f"0x{roff - 2:x}",
+                                "a4_disp": to_signed16((roff - 2) - a4_off),
+                            }
+    return code_bytes, code_syms, t_bindings
+
+
+def cmd_compare(args: argparse.Namespace) -> int:
+    _require_setup()
+    target = normalize_target(args.target)
+    code_bytes, code_syms, bindings = _load_target_context(target)
+
+    offset = int(args.offset, 0)
+    size = int(args.size, 0)
+    obj = parse_aztec36_object(Path(args.object))
+    res = compare_function(code_bytes, offset, size, obj, args.symbol, code_syms, bindings)
+
+    pct = 100.0 * res.matching_bytes / max(1, res.retail_size)
+    status = "EXACT" if res.exact else "MISMATCH"
+    print(
+        f"[{status}] {target} {args.symbol} @ 0x{offset:x} "
+        f"({res.matching_bytes}/{res.retail_size} B, {pct:.2f}%, "
+        f"cand={res.cand_size} B, relocs={res.reloc_count})"
+    )
+    for err in res.reloc_errors:
+        print(f"  reloc error: {err}")
+    if not res.exact and args.diff:
+        print(_format_hex_diff(res.retail_bytes, res.resolved_cand, offset))
+    return 0 if res.exact else 1
+
+
+def _compile_tu(source: str, profile_name: str, profiles: Dict[str, List[str]]) -> Tuple[str, Path, Optional[str]]:
+    if profile_name not in profiles:
+        return source, Path(), f"unknown profile {profile_name!r}"
+    obj_rel = Path("build/obj") / Path(source).with_suffix(".o")
+    obj_path = REPO_ROOT / obj_rel
+    obj_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_rel = Path("build/tmp") / Path(source).with_suffix("")
+    tmp_path = REPO_ROOT / tmp_rel
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        tok.replace("{source}", source)
+        .replace("{object}", obj_rel.as_posix())
+        .replace("{tmpdir}", tmp_rel.as_posix())
+        for tok in profiles[profile_name]
+    ]
+    proc = subprocess.run(
+        cmd,
+        cwd=REPO_ROOT,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        timeout=30,
+    )
+    if proc.returncode != 0 or not obj_path.is_file():
+        return source, obj_path, f"compile failed (rc={proc.returncode}):\n{proc.stdout.strip()}"
+    return source, obj_path, None
+
+
+def cmd_build(args: argparse.Namespace) -> int:
+    _require_setup()
+    claims = _load_json(CONFIG_DIR / "claims.json", [])
+    profiles = _load_json(CONFIG_DIR / "profiles.json", {})
+
+    if args.source:
+        wanted = Path(args.source).as_posix()
+        selected = [c for c in claims if Path(c["source"]).as_posix() == wanted]
+        if not selected:
+            print(f"error: no claims found for source {wanted}", file=sys.stderr)
+            return 1
+    else:
+        selected = list(claims)
+
+    if not selected:
+        print("No claims registered in config/claims.json yet.")
+        return 0
+
+    # Group claims by (source, profile)
+    units: Dict[Tuple[str, str], List[dict]] = {}
+    for c in selected:
+        units.setdefault((c["source"], c["profile"]), []).append(c)
+
+    compiled: Dict[Tuple[str, str], Path] = {}
+    failures = 0
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
+        futs = {
+            pool.submit(_compile_tu, src, prof, profiles): (src, prof)
+            for (src, prof) in units
+        }
+        for fut in concurrent.futures.as_completed(futs):
+            key = futs[fut]
+            _src, obj_path, err = fut.result()
+            if err:
+                print(f"[FAIL] compile {key[0]} ({key[1]}):\n{err}", file=sys.stderr)
+                failures += 1
+            else:
+                compiled[key] = obj_path
+
+    # Compare every claimed function in deterministic source order
+    target_cache: Dict[str, Tuple[bytes, Dict[str, int], Dict[str, dict]]] = {}
+    matched = 0
+    for (src, prof), unit_claims in units.items():
+        obj_path = compiled.get((src, prof))
+        if obj_path is None:
+            continue
+        obj = parse_aztec36_object(obj_path)
+        for c in unit_claims:
+            tname = normalize_target(c["target"])
+            if tname not in target_cache:
+                target_cache[tname] = _load_target_context(tname)
+            code_bytes, code_syms, bindings = target_cache[tname]
+            off = int(c["offset"], 0)
+            sz = int(c["size"])
+            tier = c.get("tier", "exact")
+            if args.require_exact and tier != "exact":
+                print(f"[REJECT] {src} {c['symbol']}: tier={tier!r} rejected by --require-exact")
+                failures += 1
+                continue
+            res = compare_function(code_bytes, off, sz, obj, c["symbol"], code_syms, bindings)
+            if res.exact:
+                print(f"[EXACT] {src} {c['symbol']} ({sz} B, {res.reloc_count} relocs)")
+                matched += 1
+            elif tier == "behavioral":
+                pct = 100.0 * res.matching_bytes / max(1, res.retail_size)
+                print(f"[BEHAV] {src} {c['symbol']} ({res.matching_bytes}/{sz} B, {pct:.2f}%)")
+                matched += 1
+            else:
+                pct = 100.0 * res.matching_bytes / max(1, res.retail_size)
+                print(
+                    f"[FAIL]  {src} {c['symbol']} @ 0x{off:x} "
+                    f"({res.matching_bytes}/{sz} B, {pct:.2f}%, cand={res.cand_size} B)"
+                )
+                for err in res.reloc_errors:
+                    print(f"  reloc error: {err}")
+                if args.diff:
+                    print(_format_hex_diff(res.retail_bytes, res.resolved_cand, off))
+                failures += 1
+
+    print(f"\nBuild summary: {matched}/{len(selected)} functions passed, {failures} failures.")
+    return 0 if failures == 0 else 1
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="./pop", description="Populous (Amiga) recovery workbench")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    sp = sub.add_parser("setup", help="Decode Hit Squad IPF, extract binaries/assets, seed bindings")
+    sp.add_argument("--ipf", help="Path to Populous.ipf or hs_amiga.zip")
+    sp.add_argument("--reseed-bindings", action="store_true", help="Overwrite config/bindings.json")
+    sp.set_defaults(func=cmd_setup)
+
+    sp = sub.add_parser("info", help="Show pinned binary, hunk, and toolchain info")
+    sp.set_defaults(func=cmd_info)
+
+    sp = sub.add_parser("status", help="Show function/byte recovery coverage")
+    sp.add_argument("--audit-names", action="store_true", help="Audit claims/bindings for hex placeholders")
+    sp.set_defaults(func=cmd_status)
+
+    sp = sub.add_parser("asm", help="Show disassembly for a symbol or Hunk 0 offset span")
+    sp.add_argument("target", help="Target binary: prg (populous.prg) or main (populous)")
+    sp.add_argument("spec", help="Symbol name (e.g. _clear_map) or Hunk 0 offset (e.g. 0x6)")
+    sp.add_argument("size", nargs="?", help="Optional byte length (hex or decimal)")
+    sp.set_defaults(func=cmd_asm)
+
+    sp = sub.add_parser("xrefs", help="Find references to a symbol in the asm listing")
+    sp.add_argument("target", help="Target binary: prg or main")
+    sp.add_argument("symbol", help="Symbol or label name")
+    sp.set_defaults(func=cmd_xrefs)
+
+    sp = sub.add_parser("strings", help="List string literals in the asm listing")
+    sp.add_argument("target", help="Target binary: prg or main")
+    sp.add_argument("filter", nargs="?", help="Optional case-insensitive substring filter")
+    sp.set_defaults(func=cmd_strings)
+
+    sp = sub.add_parser("queue", help="List unclaimed functions ranked for recovery")
+    sp.add_argument("--target", default="prg", help="Target binary: prg (default) or main")
+    sp.add_argument("--kind", default="c", choices=("c", "asm", "all"), help="Function kind filter")
+    sp.add_argument("--sort", default="leaf", choices=("leaf", "size", "offset"), help="Sort order")
+    sp.add_argument("--limit", type=int, default=20, help="Maximum rows to show")
+    sp.set_defaults(func=cmd_queue)
+
+    sp = sub.add_parser("compare", help="Compare a compiled Aztec 3.6a .o function against retail")
+    sp.add_argument("target", help="Target binary: prg or main")
+    sp.add_argument("offset", help="Hunk 0 byte offset (hex or int)")
+    sp.add_argument("size", help="Retail function size in bytes")
+    sp.add_argument("object", help="Path to compiled .o file")
+    sp.add_argument("symbol", help="Aztec C symbol name (e.g. _checksum)")
+    sp.add_argument("--diff", action="store_true", help="Show hex diff on mismatch")
+    sp.set_defaults(func=cmd_compare)
+
+    sp = sub.add_parser("build", help="Compile recovered C units and verify all claimed functions")
+    sp.add_argument("--source", help="Compile and check a single translation unit (e.g. src/io.c)")
+    sp.add_argument("--jobs", type=int, default=1, help="Parallel compile workers")
+    sp.add_argument("--diff", action="store_true", help="Show hex diff on mismatch")
+    sp.add_argument("--require-exact", action="store_true", help="Reject behavioral-tier claims")
+    sp.set_defaults(func=cmd_build)
+
+    return p
+
+
+def main(argv: List[str]) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
