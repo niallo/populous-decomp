@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Populous (Amiga) — WebAssembly Edition</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #0d0e12;
+    color: #d8dce6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+  }
+  .frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    max-width: 100vw;
+    max-height: 100vh;
+  }
+  .topbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .title {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #f0c05a;
+    text-transform: uppercase;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  button, select {
+    background: #1d212b;
+    color: #d8dce6;
+    border: 1px solid #353c4d;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  button:hover, select:hover { background: #2a3040; border-color: #f0c05a; }
+  .screen-wrap {
+    position: relative;
+    background: #000;
+    border: 3px solid #2b3140;
+    border-radius: 6px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.75);
+    line-height: 0;
+  }
+  canvas#screen {
+    width: min(960px, 94vw);
+    height: auto;
+    aspect-ratio: 320 / 200;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    cursor: none;
+    display: block;
+    touch-action: none;
+  }
+  .help {
+    font-size: 12px;
+    color: #9aa3b8;
+    text-align: center;
+    line-height: 1.45;
+  }
+  .help b { color: #e2e6f0; }
+  .status {
+    font-size: 11px;
+    color: #7d879c;
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="topbar">
+    <div class="title">Populous (Amiga v2.7 — Original C Engine)</div>
+    <div class="controls">
+      <label style="font-size:12px;color:#9aa3b8;">Speed:
+        <select id="speedSel">
+          <option value="20" selected>1x (50Hz PAL)</option>
+          <option value="12">1.6x</option>
+          <option value="6">3x</option>
+        </select>
+      </label>
+      <button id="muteBtn">Sound: ON</button>
+      <button id="fsBtn">Fullscreen</button>
+    </div>
+  </div>
+  <div class="screen-wrap">
+    <canvas id="screen" width="320" height="200" tabindex="0"></canvas>
+  </div>
+  <div class="help">
+    <b>Left Click</b>: Raise Land / Select Icon &nbsp;|&nbsp;
+    <b>Right Click</b>: Lower Land / Inspect &nbsp;|&nbsp;
+    <b>Arrow Keys</b>: Scroll Map &nbsp;|&nbsp;
+    <b>Click Minimap</b>: Jump View
+  </div>
+  <div class="status" id="status">Loading Populous WebAssembly...</div>
+</div>
+
+<script>
+(function() {
+  const canvas = document.getElementById('screen');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const imgData = ctx.createImageData(320, 200);
+  const statusEl = document.getElementById('status');
+
+  // --- Framebuffer blit ---
+  window.popBlitFrame = function(rgbaBytes) {
+    imgData.data.set(rgbaBytes);
+    ctx.putImageData(imgData, 0, 0);
+  };
+
+  // --- Amiga Paula 4-channel Web Audio ---
+  let audioCtx = null;
+  let muted = false;
+  const PAULA_CLOCK = 3546895;
+  const channels = [
+    { src: null, endTime: 0 },
+    { src: null, endTime: 0 },
+    { src: null, endTime: 0 },
+    { src: null, endTime: 0 },
+  ];
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  window.popAudioStop = function(ch) {
+    const c = channels[ch & 3];
+    if (c.src) {
+      try { c.src.stop(); } catch (e) {}
+      c.src = null;
+    }
+    c.endTime = 0;
+  };
+
+  window.popAudioDone = function(ch) {
+    const c = channels[ch & 3];
+    if (!audioCtx || !c.src) return true;
+    return audioCtx.currentTime >= c.endTime;
+  };
+
+  window.popAudioPlay = function(ch, int8Data, period, vol, cycles) {
+    if (muted || !audioCtx || audioCtx.state !== 'running') return;
+    if (!int8Data || int8Data.length === 0 || period <= 0 || vol <= 0) return;
+    try {
+      ch &= 3;
+      window.popAudioStop(ch);
+
+      const paulaRate = Math.max(500, Math.min(64000, PAULA_CLOCK / period));
+      const baseRate = 8000;
+      const buf = audioCtx.createBuffer(1, int8Data.length, baseRate);
+      const out = buf.getChannelData(0);
+      for (let i = 0; i < int8Data.length; i++) {
+        out[i] = int8Data[i] / 128.0;
+      }
+
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.playbackRate.value = paulaRate / baseRate;
+      const gain = audioCtx.createGain();
+      gain.gain.value = Math.min(1.0, (vol / 64.0) * 0.35);
+
+      const pan = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+      if (pan) {
+        // Amiga Paula stereo panning: ch 0,3 left; ch 1,2 right
+        pan.pan.value = (ch === 0 || ch === 3) ? -0.35 : 0.35;
+        src.connect(gain);
+        gain.connect(pan);
+        pan.connect(audioCtx.destination);
+      } else {
+        src.connect(gain);
+        gain.connect(audioCtx.destination);
+      }
+
+      const now = audioCtx.currentTime;
+      const dur = (int8Data.length / paulaRate) * Math.max(1, cycles || 1);
+      if (cycles && cycles > 1) {
+        src.loop = true;
+        src.start(now);
+        src.stop(now + dur);
+      } else {
+        src.start(now);
+      }
+      channels[ch].src = src;
+      channels[ch].endTime = now + dur;
+      src.onended = function() {
+        if (channels[ch].src === src) channels[ch].src = null;
+      };
+    } catch (e) {
+      console.warn('[populous audio]', e);
+    }
+  };
+
+  // --- Mouse state ---
+  let mx = 160, my = 100, lbtn = 0, rbtn = 0;
+  function pushMouse() {
+    if (window.Module && Module._web_set_mouse) {
+      Module._web_set_mouse(mx, my, lbtn, rbtn);
+    }
+  }
+  function updateCoords(e) {
+    const rect = canvas.getBoundingClientRect();
+    mx = Math.floor(((e.clientX - rect.left) / rect.width) * 320);
+    my = Math.floor(((e.clientY - rect.top) / rect.height) * 200);
+    mx = Math.max(0, Math.min(319, mx));
+    my = Math.max(0, Math.min(199, my));
+  }
+
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  canvas.addEventListener('mousemove', e => { updateCoords(e); pushMouse(); });
+  canvas.addEventListener('mousedown', e => {
+    e.preventDefault();
+    ensureAudio();
+    canvas.focus();
+    updateCoords(e);
+    if (e.button === 0) lbtn = 1;
+    if (e.button === 2) rbtn = 1;
+    pushMouse();
+  });
+  window.addEventListener('mouseup', e => {
+    if (e.button === 0) lbtn = 0;
+    if (e.button === 2) rbtn = 0;
+    pushMouse();
+  });
+
+  // --- Keyboard mapping to Populous Amiga inkey / asckey ---
+  const KEY_TO_INKEY = {
+    'ArrowUp':    [0x83, 0x0C], // scroll NW
+    'ArrowDown':  [0xC3, 0x0D], // scroll SE
+    'ArrowLeft':  [0xA5, 0x0E], // scroll SW
+    'ArrowRight': [0xA1, 0x0F], // scroll NE
+    'Numpad7':    [0x85, 0],
+    'Numpad8':    [0x83, 0],
+    'Numpad9':    [0x81, 0],
+    'Numpad4':    [0xA5, 0],
+    'Numpad6':    [0xA1, 0],
+    'Numpad1':    [0xC5, 0],
+    'Numpad2':    [0xC3, 0],
+    'Numpad3':    [0xC1, 0],
+    'Enter':      [0x77, 0x0D],
+    'Backspace':  [0x7D, 0x08],
+    'Escape':     [0x75, 0x1B],
+    'Delete':     [0x73, 0x7F],
+  };
+
+  window.addEventListener('keydown', e => {
+    ensureAudio();
+    if (!window.Module || !Module._web_push_key) return;
+    if (e.key === 'Shift') {
+      Module._web_set_shift(1);
+      return;
+    }
+    if (KEY_TO_INKEY[e.code]) {
+      e.preventDefault();
+      const [ink, asc] = KEY_TO_INKEY[e.code];
+      Module._web_push_key(ink, asc);
+      return;
+    }
+    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      const code = e.key.charCodeAt(0);
+      Module._web_push_key(0xFF, code);
+    }
+  });
+  window.addEventListener('keyup', e => {
+    if (e.key === 'Shift' && window.Module && Module._web_set_shift) {
+      Module._web_set_shift(0);
+    }
+  });
+
+  // --- UI buttons ---
+  document.getElementById('muteBtn').addEventListener('click', function() {
+    ensureAudio();
+    muted = !muted;
+    this.textContent = muted ? 'Sound: OFF' : 'Sound: ON';
+    if (muted) {
+      for (let i = 0; i < 4; i++) window.popAudioStop(i);
+    }
+  });
+  document.getElementById('speedSel').addEventListener('change', function() {
+    if (window.Module && Module._web_set_speed) {
+      Module._web_set_speed(parseInt(this.value, 10));
+    }
+  });
+  document.getElementById('fsBtn').addEventListener('click', function() {
+    if (canvas.requestFullscreen) canvas.requestFullscreen();
+  });
+
+  window.Module = {
+    onRuntimeInitialized: function() {
+      statusEl.textContent = 'Running — click canvas to enable Amiga Paula audio.';
+    },
+    print: function(t) { console.log('[populous]', t); },
+    printErr: function(t) { console.error('[populous]', t); }
+  };
+})();
+</script>
+{{{ SCRIPT }}}
+</body>
+</html>

@@ -31,6 +31,8 @@ Every reconstructed C function in `populous.prg` compiles under Manx Aztec C68k 
 - `src/serial.c` — Two-player null-modem / serial link protocol and lobby (8 functions).
 - `config/` — Claim offsets/sizes (`claims.json`), `A4` small-data bindings (`bindings.json`), and compiler profiles (`profiles.json`).
 - `pop` & `tools/` — Python build, Manx `.o` parser, Hunk comparator, and verification CLI.
+- `web/` — Emscripten WebAssembly single-HTML browser port (`build_web.py`, `extract_data.py`, `hal.c`, `shell.html`).
+- `macos/` — Native macOS `arm64` Cocoa/CoreGraphics/CoreAudio application bundle port (`build_macos.py`, `hal_macos.c`, `mac_app.m`).
 - `docs/recovery-plan.md` — Reconstruction methodology, coordinate spaces, and toolchain notes.
 
 ## Verifying the Build Locally
@@ -56,8 +58,30 @@ Every reconstructed C function in `populous.prg` compiles under Manx Aztec C68k 
 
 See [docs/recovery-plan.md](docs/recovery-plan.md) for detailed setup and architecture documentation.
 
+## Building Playable Ports (Requires Your Own Retail Files)
+
+Both ports compile the reconstructed C engine (`src/*.c`) against your own extracted retail files under gitignored `build/retail/files/` (`populous.prg`, `qaz.pic`, `sprites0.dat`, `spr_320.dat`, `lord.pic`, `mouths.pic`, `land0`–`land3`, `level.dat`, `gmusic1`, `gwords`). No retail binaries or game assets are included in this repository.
+
+### Browser / WebAssembly (`web/`)
+
+Requires **Python 3** and **Emscripten (`emcc`)** (`brew install emscripten` on macOS, or via [emsdk](https://emscripten.org/docs/getting_started/downloads.html)):
+
+```bash
+python3 web/build_web.py
+open build/web/populous.html      # Single self-contained HTML (~650 KB)
+```
+
+### Native macOS App (`macos/`)
+
+Requires **Xcode / Apple Clang** and **Python 3** on macOS (uses native AppKit, CoreGraphics, and AudioToolbox — zero third-party runtime dependencies):
+
+```bash
+python3 macos/build_macos.py
+open build/macos/Populous.app
+```
+
 ## Licensing & Legal
 
-- **Tooling & docs:** Original scripts and documentation (`pop`, `tools/`, `docs/recovery-plan.md`) are licensed under the MIT License — see [LICENSE-TOOLING](LICENSE-TOOLING).
+- **Tooling, ports & docs:** Original scripts, frontends, HAL shims, and documentation (`pop`, `tools/`, `web/`, `macos/`, `docs/recovery-plan.md`) are licensed under the MIT License — see [LICENSE-TOOLING](LICENSE-TOOLING).
 - **Reconstructed game code (`src/`, `include/`):** *Populous* is © 1989 Bullfrog Productions / Electronic Arts. No copyright ownership is claimed and no open-source license is granted over the reconstructed game code. This repository is provided strictly for non-commercial historical preservation and educational research.
 - **Acknowledgments:** Reference symbol analysis and Amiga reverse-engineering background drew on [Exploring Populous](https://tetracorp.github.io/populous/) (`tetracorp/populous`).
